@@ -218,11 +218,14 @@ def test_launchers(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(ic, "__version__", "0.1.0.dev0")
     assert ic.default_spec(launcher="auto").command == str(exe.resolve())
     monkeypatch.setattr("taglinc_ga4_mcp.install_config.shutil.which", lambda name: None)
-    monkeypatch.setattr("taglinc_ga4_mcp.install_config.sys.executable", str(tmp_path / "python"))
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    monkeypatch.setattr("taglinc_ga4_mcp.install_config.sys.executable", str(empty / "python"))
     with pytest.raises(ic.InstallError, match="Can't find"):
         ic.default_spec(launcher="local")
     # Not on PATH, but beside the running interpreter (an unactivated virtual environment).
     exe.chmod(0o755)
+    monkeypatch.setattr("taglinc_ga4_mcp.install_config.sys.executable", str(tmp_path / "python"))
     assert ic.default_spec(launcher="local").command == str(exe.absolute())
 
 

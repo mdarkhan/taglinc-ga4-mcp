@@ -63,6 +63,10 @@ jobs:
       - run: uv build
       - name: Install the wheel as a tool in a clean environment
         shell: bash
+        # CI runners have no OS keyring (Linux); use the documented headless file store.
+        env:
+          TAGLINC_GA4_CREDENTIAL_STORE: file
+          TAGLINC_GA4_CONFIG_DIR: ${{ runner.temp }}/taglinc-ga4
         run: |
           uv tool install --python 3.12 dist/*.whl
           taglinc-ga4-mcp --version
