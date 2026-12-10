@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mdarkhan/taglinc-ga4-mcp",
+  "title": "TagLinc GA4",
+  "description": "GA4 reports, period comparisons and setup checks. Local-first, your own Google login.",
+  "websiteUrl": "https://taglinc.com",
+  "repository": {
+    "url": "https://github.com/mdarkhan/taglinc-ga4-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "taglinc-ga4-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TAGLINC_GA4_DEFAULT_PROPERTY",
+          "description": "Default GA4 property ID (e.g. 123456789) used when a tool call doesn't name one.",
+          "isRequired": false
+        },
+        {
+          "name": "TAGLINC_GA4_CAPABILITIES",
+          "description": "Enabled tool groups. Writes are off unless you add create, update or delete.",
+          "isRequired": false,
+          "default": "read,analyze"
+        },
+        {
+          "name": "TAGLINC_GA4_PROFILE",
+          "description": "Credential profile created with `taglinc-ga4-mcp auth login`.",
+          "isRequired": false,
+          "default": "default"
+        },
+        {
+          "name": "TAGLINC_GA4_DEMO",
+          "description": "Set to 1 to serve synthetic demo data without a Google account.",
+          "isRequired": false,
+          "default": "0"
+        }
+      ]
+    }
+  ]
+}

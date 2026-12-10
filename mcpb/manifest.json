@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.4",
+  "name": "taglinc-ga4-mcp",
+  "display_name": "TagLinc GA4",
+  "version": "0.1.0",
+  "description": "Google Analytics 4 reports, comparisons and setup checks. Local-first, your own Google login.",
+  "long_description": "Open-source MCP server for Google Analytics 4 by TagLinc. Read-only by default; optional write tools always preview changes and need confirmation. After installing, connect Google with `taglinc-ga4-mcp auth login` (see the documentation), or enable demo mode to try it without an account. Not affiliated with Google.",
+  "author": {
+    "name": "TagLinc",
+    "url": "https://taglinc.com"
+  },
+  "homepage": "https://taglinc.com",
+  "documentation": "https://github.com/mdarkhan/taglinc-ga4-mcp#readme",
+  "support": "https://github.com/mdarkhan/taglinc-ga4-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mdarkhan/taglinc-ga4-mcp"
+  },
+  "license": "MIT",
+  "keywords": ["google-analytics", "ga4", "analytics", "mcp"],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/taglinc_ga4_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "taglinc-ga4-mcp"],
+      "env": {
+        "TAGLINC_GA4_DEFAULT_PROPERTY": "${user_config.default_property}",
+        "TAGLINC_GA4_CAPABILITIES": "${user_config.capabilities}",
+        "TAGLINC_GA4_PROFILE": "${user_config.profile}",
+        "TAGLINC_GA4_DEMO": "${user_config.demo}"
+      }
+    }
+  },
+  "user_config": {
+    "default_property": {
+      "type": "string",
+      "title": "Default GA4 property ID",
+      "description": "Numeric property ID used when a request doesn't name one (optional).",
+      "required": false,
+      "default": ""
+    },
+    "capabilities": {
+      "type": "string",
+      "title": "Enabled tool groups",
+      "description": "read,analyze is read-only. Add create, update or delete to allow previewed, confirmed changes.",
+      "required": false,
+      "default": "read,analyze"
+    },
+    "profile": {
+      "type": "string",
+      "title": "Credential profile",
+      "description": "Profile name used with `taglinc-ga4-mcp auth login`.",
+      "required": false,
+      "default": "default"
+    },
+    "demo": {
+      "type": "boolean",
+      "title": "Demo mode",
+      "description": "Serve synthetic demo data instead of your Google Analytics account.",
+      "required": false,
+      "default": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"]
+  }
+}
