@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- TagLinc icon in MCP `serverInfo.icons` (embedded data URI, no network request) and in the
+  MCPB bundle; TagLinc logo in the README.
+
 ### Fixed
 - **Security:** a write could be applied with only the AI agent's confirmation. Claude Desktop
   applied a new key event right after the preview without asking the user, because the

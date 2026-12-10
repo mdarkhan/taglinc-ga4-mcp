@@ -61,7 +61,7 @@ jobs:
       - name: Build MCPB bundle (uv server type)
         run: |
           stage=$(mktemp -d)
-          cp mcpb/manifest.json pyproject.toml uv.lock README.md LICENSE "$stage/"
+          cp mcpb/manifest.json mcpb/icon.png pyproject.toml uv.lock README.md LICENSE "$stage/"
           cp -r src "$stage/src"
           printf '.venv\n**/__pycache__\n' > "$stage/.mcpbignore"
           npx -y @anthropic-ai/mcpb@2.1.2 validate "$stage/manifest.json"

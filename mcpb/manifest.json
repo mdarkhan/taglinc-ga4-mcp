@@ -12,18 +12,29 @@
   "homepage": "https://taglinc.com",
   "documentation": "https://github.com/mdarkhan/taglinc-ga4-mcp#readme",
   "support": "https://github.com/mdarkhan/taglinc-ga4-mcp/issues",
+  "icon": "icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/mdarkhan/taglinc-ga4-mcp"
   },
   "license": "MIT",
-  "keywords": ["google-analytics", "ga4", "analytics", "mcp"],
+  "keywords": [
+    "google-analytics",
+    "ga4",
+    "analytics",
+    "mcp"
+  ],
   "server": {
     "type": "uv",
     "entry_point": "src/taglinc_ga4_mcp/__main__.py",
     "mcp_config": {
       "command": "uv",
-      "args": ["run", "--directory", "${__dirname}", "taglinc-ga4-mcp"],
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "taglinc-ga4-mcp"
+      ],
       "env": {
         "TAGLINC_GA4_DEFAULT_PROPERTY": "${user_config.default_property}",
         "TAGLINC_GA4_CAPABILITIES": "${user_config.capabilities}",
@@ -63,6 +74,10 @@
     }
   },
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"]
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ]
   }
 }

@@ -108,6 +108,7 @@ def test_stdout_carries_only_json_rpc() -> None:
     by_id = {msg.get("id"): msg for msg in parsed}
     assert "result" in by_id[1], by_id[1]
     assert by_id[1]["result"]["serverInfo"]["name"] == "taglinc-ga4-mcp"
+    assert by_id[1]["result"]["serverInfo"]["icons"][0]["mimeType"] == "image/png"
     tool_names = [t["name"] for t in by_id[2]["result"]["tools"]]
     assert set(tool_names) == DEFAULT_TOOLS
 

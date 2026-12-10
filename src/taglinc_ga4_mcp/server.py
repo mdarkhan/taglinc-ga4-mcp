@@ -6,14 +6,17 @@ visible to the client. In demo mode the same tools run against in-memory demo ba
 
 from __future__ import annotations
 
+import base64
 import dataclasses
+from functools import cache
+from importlib import resources
 from typing import Final
 
 from google.auth.credentials import AnonymousCredentials
 from mcp.server.auth.provider import TokenVerifier
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
-from mcp.types import ToolAnnotations
+from mcp.types import Icon, ToolAnnotations
 from pydantic import BaseModel, Field
 
 from taglinc_ga4_mcp import __version__
@@ -29,6 +32,15 @@ from taglinc_ga4_mcp.tools.write import register_write_tools
 
 SERVER_NAME: Final = "taglinc-ga4-mcp"
 WEBSITE: Final = "https://taglinc.com"
+
+
+@cache
+def server_icons() -> list[Icon]:
+    """The TagLinc icon as a data URI, so clients can show it without any network request."""
+    data = resources.files("taglinc_ga4_mcp").joinpath("assets/icon-64.png").read_bytes()
+    src = "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+    return [Icon(src=src, mime_type="image/png", sizes=["64x64"])]
+
 
 INSTRUCTIONS: Final = (
     "TagLinc GA4 MCP: tools for Google Analytics 4 properties the user has authorized. "
@@ -85,6 +97,7 @@ def build_server(
         description="Open-source MCP server for Google Analytics 4 by TagLinc.",
         instructions=INSTRUCTIONS + (DEMO_INSTRUCTIONS if settings.demo else ""),
         website_url=WEBSITE,
+        icons=server_icons(),
         version=__version__,
         log_level=settings.log_level,  # type: ignore[arg-type]
         auth=oauth[0] if oauth else None,

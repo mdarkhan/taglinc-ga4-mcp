@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://taglinc.com"><img src="https://raw.githubusercontent.com/mdarkhan/taglinc-ga4-mcp/main/assets/taglinc-logo.png" alt="TagLinc" width="360"></a>
+</p>
+
 # TagLinc GA4 MCP
 
 <!-- mcp-name: io.github.mdarkhan/taglinc-ga4-mcp -->
