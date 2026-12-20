@@ -376,3 +376,12 @@ async def test_oauth_mode_end_to_end(tmp_path: Path, rsa_key: rsa.RSAPrivateKey)
         good = make_token(rsa_key, aud=public_url)
         result = await overview(public_url, {"Authorization": f"Bearer {good}"})
         assert result.is_error is False
+
+
+def test_uvicorn_logs_go_to_stderr_only() -> None:
+    from taglinc_ga4_mcp.transport.http import uvicorn_log_config
+
+    config = uvicorn_log_config()
+    streams = {h["stream"] for h in config["handlers"].values()}
+    assert streams == {"ext://sys.stderr"}
+    assert "access" in config["handlers"]

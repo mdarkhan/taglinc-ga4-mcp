@@ -11,6 +11,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
   MCPB bundle; TagLinc logo in the README.
 
 ### Fixed
+- In HTTP mode, uvicorn's access log went to stdout; all uvicorn logs now go to stderr.
 - **Security:** a write could be applied with only the AI agent's confirmation. Claude Desktop
   applied a new key event right after the preview without asking the user, because the
   confirmation token is returned to the agent and Claude Desktop doesn't support MCP

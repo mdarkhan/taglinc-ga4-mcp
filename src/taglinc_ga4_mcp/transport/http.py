@@ -15,6 +15,7 @@ endpoint.
 
 from __future__ import annotations
 
+import copy
 import hmac
 import ipaddress
 import json
@@ -273,4 +274,19 @@ def run_http(settings: Settings, opts: HttpOptions, *, credentials_configured: b
         log_level=settings.log_level.lower(),
         server_header=False,
         proxy_headers=False,
+        log_config=uvicorn_log_config(),
     )
+
+
+def uvicorn_log_config() -> dict[str, Any]:
+    """uvicorn's own logging, with every handler (including access logs) on stderr.
+
+    By default uvicorn writes access logs to stdout; this server keeps stdout free of logs
+    in every transport.
+    """
+    from uvicorn.config import LOGGING_CONFIG  # noqa: PLC0415 - only needed in HTTP mode
+
+    config = copy.deepcopy(LOGGING_CONFIG)
+    for handler in config["handlers"].values():
+        handler["stream"] = "ext://sys.stderr"
+    return config
