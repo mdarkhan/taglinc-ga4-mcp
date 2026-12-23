@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Documentation
+- `AGENTS.md` with commands, layout, safety invariants and untrusted-content rules for AI
+  coding agents, plus a `CLAUDE.md` that imports it.
+
 ### Added
 - TagLinc icon in MCP `serverInfo.icons` (embedded data URI, no network request) and in the
   MCPB bundle; TagLinc logo in the README.
